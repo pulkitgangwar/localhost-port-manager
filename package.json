@@ -1,0 +1,133 @@
+{
+  "name": "localhost-port-manager",
+  "displayName": "Localhost Port Manager",
+  "description": "See what is running on every localhost port from the status bar. Open it in the browser or kill it in one click.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pulkitgangwar/localhost-port-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pulkitgangwar/localhost-port-manager/issues"
+  },
+  "homepage": "https://github.com/pulkitgangwar/localhost-port-manager#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "port",
+    "localhost",
+    "kill",
+    "process",
+    "dev server"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "portManager.show",
+        "title": "Show Running Ports",
+        "category": "Port Manager",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "portManager.open",
+        "title": "Open Port in Browser...",
+        "category": "Port Manager"
+      },
+      {
+        "command": "portManager.kill",
+        "title": "Kill Process on Port...",
+        "category": "Port Manager"
+      },
+      {
+        "command": "portManager.refresh",
+        "title": "Refresh",
+        "category": "Port Manager"
+      }
+    ],
+    "configuration": {
+      "title": "Port Manager",
+      "properties": {
+        "portManager.refreshInterval": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0,
+          "description": "Seconds between scans while the window is focused. 0 turns automatic scanning off."
+        },
+        "portManager.maxPortsInStatusBar": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "How many port numbers to list in the status bar before collapsing the rest into a count."
+        },
+        "portManager.confirmKill": {
+          "type": "boolean",
+          "default": false,
+          "description": "Ask before killing a process or stopping a container."
+        },
+        "portManager.hideSystemProcesses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide operating system services, such as AirPlay Receiver on macOS port 5000."
+        },
+        "portManager.hiddenProcesses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "Code Helper*",
+            "Cursor Helper*",
+            "Windsurf Helper*",
+            "Code.exe",
+            "Cursor.exe",
+            "Windsurf.exe",
+            "claude"
+          ],
+          "description": "Names to hide, matched against both the process and the label shown in the list. Case-insensitive, and * matches anything."
+        },
+        "portManager.httpsPorts": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "default": [
+            443,
+            8443
+          ],
+          "description": "Ports to open with https:// instead of http://."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js --minify",
+    "watch": "npm run build -- --watch --sourcemap",
+    "check": "tsc",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'test/*.test.ts'",
+    "test:integration": "npm run build && node test/integration/launch.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
