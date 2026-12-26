@@ -3,8 +3,9 @@
   "displayName": "Localhost Port Manager",
   "description": "See what is running on every localhost port from the status bar. Open it in the browser or kill it in one click.",
   "version": "0.1.0",
-  "publisher": "local-dev",
+  "publisher": "pulkitgangwar",
   "license": "MIT",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/pulkitgangwar/localhost-port-manager.git"
